@@ -18,7 +18,7 @@ BlogHub는 개발자가 운영하는 서버가 없으며, 사용자 정보를 �
 ## 정보가 오가는 곳
 
 - **GitHub** (`github.com`, `api.github.com`): 로그인과, 사용자가 고른 저장소에 파일을 커밋할 때
-- **velog** (`velog.io`, `v2.velog.io`, `velog.velcdn.com`, `images.velog.io`): 출간·수정·삭제를 알아차리고, 글 내용과 이미지를 받아올 때
+- **velog** (`velog.io`, `v3.velog.io`, `velog.velcdn.com`, `images.velog.io`): 출간·수정·삭제를 알아차리고, 글 내용과 이미지를 받아올 때
 - **티스토리** (`*.tistory.com`의 블로그 관리 화면, `blog.kakaocdn.net`): 발행·수정·삭제를 알아차리고, 글 내용과 이미지를 받아올 때
 - **Google Gemini** (`generativelanguage.googleapis.com`): 사용자가 설정에서 말투 바꾸기를 켜고 API 키를 넣은 경우에만, 과거 글을 가져올 때 공개 글의 본문(코드·링크·이미지 주소는 빼고)을 보내 말투를 바꿉니다. "내 말투"를 고르면 사용자의 **공개** GitHub 저장소에 있는 마크다운 글 일부도 보내 말투를 분석합니다. 비공개 글과 비공개 저장소의 글은 보내지 않습니다. 사용자의 API 키로 요청하며, 무료 구간에 보낸 내용은 구글이 서비스 개선에 쓸 수 있다는 Google의 약관이 적용됩니다.
 

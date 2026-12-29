@@ -1,5 +1,5 @@
 // 백그라운드에서 쓰는 velog API. (velog 페이지 안에서 쓰는 요청 형식은 velog-hook.js에 있다)
-const GRAPHQL = 'https://v2.velog.io/graphql';
+const GRAPHQL = 'https://v3.velog.io/graphql';
 const PAGE = 20;
 const FIELDS = 'id title body tags is_private is_temp url_slug released_at series { name } user { username }';
 
@@ -37,7 +37,7 @@ export function normalize(p) {
 
 // 글 하나. 지워졌거나 볼 수 없으면 null.
 export async function fetchPost(id) {
-  const data = await gql(`query ($id: ID) { post(id: $id) { ${FIELDS} } }`, { id });
+  const data = await gql(`query ($input: ReadPostInput!) { post(input: $input) { ${FIELDS} } }`, { input: { id } });
   return data?.post ? normalize(data.post) : null;
 }
 
@@ -46,10 +46,8 @@ export async function fetchAllPosts(username, onPage) {
   const posts = [];
   for (let cursor = null; ; cursor = posts.at(-1).id) {
     const data = await gql(
-      `query ($username: String, $cursor: ID, $limit: Int) {
-        posts(username: $username, cursor: $cursor, limit: $limit) { ${FIELDS} }
-      }`,
-      { username, cursor, limit: PAGE },
+      `query ($input: GetPostsInput!) { posts(input: $input) { ${FIELDS} } }`,
+      { input: { username, cursor, limit: PAGE } },
     );
     if (!data?.posts) throw new Error('velog 글 목록을 불러오지 못했어요. 아이디를 확인해 주세요.');
     posts.push(...data.posts);

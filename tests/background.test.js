@@ -34,10 +34,10 @@ globalThis.fetch = async (url, init) => {
     world.gemini.push(input);
     return json({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: `${input} (바뀜)` }] } }] });
   }
-  if (url.includes('v2.velog.io')) {
-    const { query, variables } = JSON.parse(init.body);
-    if (query.includes('post(id')) return json({ data: { post: world.posts.find((p) => p.id === variables.id) ?? null } });
-    return json({ data: { posts: variables.cursor ? [] : world.posts } });
+  if (url.includes('v3.velog.io')) {
+    const { query, variables: { input } } = JSON.parse(init.body);
+    if (query.includes('post(input')) return json({ data: { post: world.posts.find((p) => p.id === input.id) ?? null } });
+    return json({ data: { posts: input.cursor ? [] : world.posts } });
   }
   if (url.startsWith('https://api.github.com/user/repos')) return json(world.repos);
   if (/api\.github\.com\/repos\/me\/blog$/.test(url)) return json({ default_branch: 'main' });

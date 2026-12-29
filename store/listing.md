@@ -103,7 +103,7 @@ Permissions:
 - velog.io: content scripts detect publish/edit/delete (only the post id is read); content is fetched from velog's API.
 - github.com / api.github.com: sign-in and commits.
 - *.tistory.com: content scripts in the blog admin (/manage/*) detect publish/edit/delete; the post is re-read from the admin edit page with the user's login.
-- v2.velog.io: read posts from velog's GraphQL API.
+- v3.velog.io: read posts from velog's GraphQL API.
 - velog.velcdn.com / images.velog.io / blog.kakaocdn.net: post images for backup.
 - generativelanguage.googleapis.com: only the optional tone rewrite above.
 
