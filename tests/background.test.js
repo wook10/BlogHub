@@ -35,7 +35,9 @@ globalThis.fetch = async (url, init) => {
     return json({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: `${input} (바뀜)` }] } }] });
   }
   if (url.includes('v3.velog.io')) {
-    const { query, variables: { input } } = JSON.parse(init.body);
+    const params = new URL(url).searchParams;
+    const query = params.get('query');
+    const { input } = JSON.parse(params.get('variables'));
     if (query.includes('post(input')) return json({ data: { post: world.posts.find((p) => p.id === input.id) ?? null } });
     return json({ data: { posts: input.cursor ? [] : world.posts } });
   }

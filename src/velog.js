@@ -4,14 +4,15 @@ const PAGE = 20;
 const FIELDS = 'id title body tags is_private is_temp url_slug released_at series { name } user { username }';
 
 async function gql(query, variables) {
-  const res = await fetch(GRAPHQL, {
-    method: 'POST',
+  // POST에는 확장의 Origin이 붙는데, velog는 모르는 Origin에 빈 응답(200)을 준다. 읽기만 하므로 GET으로 보낸다.
+  const res = await fetch(`${GRAPHQL}?${new URLSearchParams({ query, variables: JSON.stringify(variables) })}`, {
     credentials: 'include', // 비공개 글은 velog 로그인 쿠키가 있어야 보인다
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ query, variables }),
+    cache: 'no-store', // 수정 직후에 예전 글을 받지 않게
   });
   if (!res.ok) throw new Error(`velog 서버 오류 (${res.status})`);
-  const { data, errors } = await res.json();
+  const text = await res.text();
+  if (!text) throw new Error('velog가 빈 응답을 보냈어요. velog 쪽이 바뀌었을 수 있어요.');
+  const { data, errors } = JSON.parse(text);
   if (errors?.length) throw new Error(`velog: ${errors[0].message}`);
   return data;
 }

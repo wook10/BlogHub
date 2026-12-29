@@ -26,9 +26,19 @@ test('normalize: 비어 있어도 되는 값은 채우고, 꼭 필요한 값이 
 });
 
 test('fetchPost: 지워진 글은 null, 서버 오류는 알아보기 쉬운 메시지', async () => {
-  globalThis.fetch = async () => ({ ok: true, json: async () => ({ data: { post: null } }) });
+  globalThis.fetch = async () => new Response('{"data":{"post":null}}');
   assert.equal(await fetchPost('p1'), null);
 
-  globalThis.fetch = async () => ({ ok: false, status: 502, json: async () => { throw new Error('<html>'); } });
+  globalThis.fetch = async () => new Response('<html>', { status: 502 });
   await assert.rejects(fetchPost('p1'), /velog 서버 오류 \(502\)/);
+
+  globalThis.fetch = async () => new Response('');
+  await assert.rejects(fetchPost('p1'), /빈 응답/);
+});
+
+test('gql: velog가 확장의 POST에는 답하지 않아 GET으로 읽는다', async () => {
+  let init;
+  globalThis.fetch = async (_, i) => ((init = i), new Response('{"data":{"post":null}}'));
+  await fetchPost('p1');
+  assert.equal(init.method ?? 'GET', 'GET');
 });
